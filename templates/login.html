@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+   <form id="login-form" class="auth-form">
+       <h1>Expense Tracker</h1>
+       <h2>Login</h2>
+
+       <input type="text" name="username" id="username" placeholder="Enter username" required >
+
+       <input type="password" name="password" id="password" placeholder="Enter password" required>
+       
+       <button type="submit">Login</button>
+
+       <p class="auth-link">
+           Don't have an account?
+           <a href="/register">Register</a>
+       </p>
+    </form>
+</div>
+
+<script src="{{url_for('static',filename='js/login.js')}}"></script>
+{% endblock %}

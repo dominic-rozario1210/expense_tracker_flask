@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}
+Dashboard
+{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{url_for('static',filename='css/dashboard.css')}}">
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div>
+            <h1>Expense Tracker</h1>
+            <p>Track your income and expense</p>
+        </div>
+        <a href="{{url_for('auth.logout')}}">
+            <button id="logout-btn">logout</button>
+        </a>
+    </div>
+
+    <div id="summary-cards">
+       <div class="card income-card">
+          <h3>Total Income</h3>
+          <p id="total-income">₹0</p>
+       </div>
+       <div class="card expense-card">
+          <h3>Total expense</h3>
+          <p id="total-expense">₹0</p>
+       </div>
+       <div class="card balance-card">
+          <h3>Balance</h3>
+          <p id="balance">₹0</p>
+       </div>
+    </div>
+
+    <div class="section-card">
+        <h2>Add Transaction</h2>
+        <form id="transaction-form">
+
+          <input type="number" id="amount" placeholder="Enter amount" required>   
+
+          <input type="text" id="category" placeholder="Enter category" required>
+    
+
+          <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+
+          <textarea id="description" placeholder="description"></textarea>
+
+          <input type="date" id="transaction_date">
+
+          <button type="submit">Add transactions</button>
+        </form> 
+    </div>
+    <div class="section-card">
+
+        <h2>Your Transactions</h2>
+        <div class="filters">
+          <input type="text" id="search-input" placeholder="search category">
+
+          <select id="filter-type">
+             <option value="all">All</option>
+             <option value="income">Income</option>
+             <option value="expense">Expense</option>
+          </select>
+        </div>
+
+        <div id="transaction-list"></div>
+    </div> 
+</div>
+<script src="{{ url_for('static',filename='js/dashboard.js')}}"></script>
+
+{% endblock %}
