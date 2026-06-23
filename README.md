@@ -198,6 +198,20 @@ Through this project, I learned:
 * Template Inheritance
 * Frontend and Backend Integration
 
+## Screenshots
+
+### Login Page
+![Login](screenshots/login.png)
+
+### Register Page
+![Register](screenshots/register.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### transactions
+![transactions](screenshots/transactions.png)
+
 ## Future Improvements
 
 * Monthly Reports
